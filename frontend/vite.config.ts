@@ -5,7 +5,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: "0.0.0.0",
-    allowedHosts: [".loca.lt", ".localtunnel.me"],
+    allowedHosts: [
+      ".loca.lt",
+      ".localtunnel.me",
+      ".trycloudflare.com",
+    ],
     proxy: {
       "/chat": {
         target: "http://127.0.0.1:3000",
