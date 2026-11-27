@@ -222,6 +222,10 @@ function App() {
   });
       const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.error ?? "No se pudo obtener una respuesta");
+      }
+
       const wollokMessage: ChatMessage = {
         id: crypto.randomUUID(),
         role: "Wollok",
