@@ -69,31 +69,6 @@ app.post("/chat", async (req, res) => {
   }
 });
 
-app.get("/history", async (_req, res) => {
-  try {
-    const result = await db.query(
-      `SELECT
-        id,
-        question,
-        answer,
-        topic,
-        level,
-        created_at,
-        chat_id
-       FROM conversations
-       ORDER BY created_at ASC`
-    );
-
-    res.json(result.rows);
-  } catch (error) {
-    console.error("Error al obtener el historial:", error);
-
-    res.status(500).json({
-      error: "No se pudo obtener el historial",
-    });
-  }
-});
-
 app.listen(PORT, async () => {
   try {
     await probarConexionDB();
