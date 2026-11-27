@@ -207,26 +207,6 @@ function App() {
 
     const relatedChat = findRelatedChat(trimmedMessage);
 
-    if (relatedChat) {
-      const suggestion: ChatMessage = {
-        id: crypto.randomUUID(),
-        role: "Wollok",
-        content:
-          `Veo que ya trabajamos sobre un tema parecido en una conversación anterior llamada "${relatedChat.title}".\n\n` +
-          "Podés volver a esa conversación y revisar lo que razonamos juntos. Si preferís una explicación nueva, también podemos seguir trabajando acá.",
-        linkedChatId: relatedChat.id,
-        linkedChatTitle: relatedChat.title,
-      };
-
-      updateChat(chatId, (chat) => ({
-        ...chat,
-        messages: [...chat.messages, suggestion],
-        updatedAt: Date.now(),
-      }));
-
-      return;
-    }
-
     setLoading(true);
 
    try {
@@ -253,6 +233,23 @@ function App() {
         messages: [...chat.messages, wollokMessage],
         updatedAt: Date.now(),
       }));
+
+      if (relatedChat) {
+        const suggestion: ChatMessage = {
+          id: crypto.randomUUID(),
+          role: "Wollok",
+          content:
+            `También tenemos una conversación anterior sobre un tema parecido: "${relatedChat.title}". Podés abrirla desde el historial.`,
+          linkedChatId: relatedChat.id,
+          linkedChatTitle: relatedChat.title,
+        };
+
+        updateChat(chatId, (chat) => ({
+          ...chat,
+          messages: [...chat.messages, suggestion],
+          updatedAt: Date.now(),
+        }));
+      }
     } catch (error) {
       console.error(error);
 
